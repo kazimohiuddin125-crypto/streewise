@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
+import { useInView, useReducedMotion } from 'framer-motion';
 import {
   ArrowDownRight,
   ArrowRight,
@@ -10,6 +11,9 @@ import {
   ShoppingBag,
   X,
 } from 'lucide-react';
+import { RevealSection, TiltSurface } from '@/components/InteractiveMotion';
+
+const ThreeHeroObject = lazy(() => import('@/components/ThreeHeroObject'));
 
 type Category = 'All' | 'Outerwear' | 'Tops' | 'Bottoms' | 'Accessories';
 
@@ -35,7 +39,24 @@ const products: Product[] = [
 const categories: Category[] = ['All', 'Outerwear', 'Tops', 'Bottoms', 'Accessories'];
 
 function formatPrice(price: number) {
-  return `$${price.toFixed(2)}`;
+  return `${price.toFixed(2)}`;
+}
+
+function useLowEndMobile(): boolean {
+  const [isLowEndMobile] = useState(() => {
+    if (typeof window === 'undefined') {
+      return false;
+    }
+
+    const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const hasLimitedMemory = typeof deviceMemory === 'number' && deviceMemory <= 4;
+    const hasLimitedCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
+
+    return isMobile && (hasLimitedMemory || hasLimitedCpu);
+  });
+
+  return isLowEndMobile;
 }
 
 function App() {
@@ -45,6 +66,11 @@ function App() {
   const [isBagOpen, setIsBagOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const isLowEndMobile = useLowEndMobile();
+  const enhancementsEnabled = prefersReducedMotion === false && !isLowEndMobile;
+  const heroObjectRef = useRef<HTMLDivElement>(null);
+  const heroObjectInView = useInView(heroObjectRef, { amount: .1 });
 
   const filteredProducts = useMemo(
     () => activeCategory === 'All' ? products : products.filter((product) => product.category === activeCategory),
@@ -116,6 +142,14 @@ function App() {
       <main id="top">
         <section className="hero-section">
           <div className="hero-copy">
+            <div ref={heroObjectRef} className="hero-3d-scene" aria-hidden="true">
+              {enhancementsEnabled && (
+                <Suspense fallback={null}>
+                  <ThreeHeroObject active={heroObjectInView} />
+                </Suspense>
+              )}
+            </div>
+
             <p className="eyebrow">Spring / Summer 2024 <span /></p>
 
             <h1>The new<br /><em>everyday.</em></h1>
@@ -142,7 +176,12 @@ function App() {
             </div>
           </div>
 
-          <div className="hero-visual">
+          <TiltSurface
+            className="hero-visual"
+            deviceOrientation
+            enabled={enhancementsEnabled}
+            maxTilt={6}
+          >
             <img src="https://images.pexels.com/photos/36327163/pexels-photo-36327163.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Model wearing a modern black and white Streewise look" />
 
             <div className="hero-visual-top">
@@ -154,7 +193,7 @@ function App() {
               <span>Shot in Manhattan</span>
               <span>Scroll to explore <ArrowDownRight size={14} strokeWidth={1.5} /></span>
             </div>
-          </div>
+          </TiltSurface>
         </section>
 
         <section className="brand-strip">
@@ -167,15 +206,15 @@ function App() {
           <span>Made for the in-between</span>
         </section>
 
-        <section className="intro-section">
+        <RevealSection className="intro-section">
           <p className="section-kicker">A daily uniform, rethought</p>
           <h2>Designed with intention.<br /><em>Worn your way.</em></h2>
           <p className="intro-copy">
             We believe the best clothes do not ask for attention. They give you room to move, to change, and to be exactly where you are.
           </p>
-        </section>
+        </RevealSection>
 
-        <section className="shop-section" id="shop">
+        <RevealSection className="shop-section" id="shop">
           <div className="section-heading">
             <div>
               <p className="section-kicker">The collection</p>
@@ -206,7 +245,14 @@ function App() {
 
           <div className="product-grid">
             {filteredProducts.map((product) => (
-              <article className="product-card" key={product.id}>
+              <TiltSurface
+                className="product-tilt"
+                enabled={enhancementsEnabled}
+                hoverScale={1.02}
+                key={product.id}
+                maxTilt={5}
+              >
+                <article className="product-card">
                 <div className="product-image-wrap">
                   <img src={product.image} alt={product.name} className="product-image" />
 
@@ -234,7 +280,8 @@ function App() {
 
                   <strong>{formatPrice(product.price)}</strong>
                 </div>
-              </article>
+                </article>
+              </TiltSurface>
             ))}
           </div>
 
@@ -244,9 +291,9 @@ function App() {
               View all pieces <ArrowRight size={16} strokeWidth={1.5} />
             </button>
           </div>
-        </section>
+        </RevealSection>
 
-        <section className="story-section" id="story">
+        <RevealSection className="story-section" id="story">
           <div className="story-image-wrap">
             <img src="https://images.pexels.com/photos/27411295/pexels-photo-27411295.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Model in a tailored neutral outfit against a modern building" />
             <span className="story-image-label">Streewise / Visual diary 04</span>
@@ -263,9 +310,9 @@ function App() {
             </button>
             <span className="story-index">02 <i /> 04</span>
           </div>
-        </section>
+        </RevealSection>
 
-        <section className="journal-section" id="journal">
+        <RevealSection className="journal-section" id="journal">
           <div className="section-heading journal-heading">
             <div>
               <p className="section-kicker">The journal</p>
@@ -305,9 +352,9 @@ function App() {
               <h3>Good clothes, quietly made</h3>
             </article>
           </div>
-        </section>
+        </RevealSection>
 
-        <section className="newsletter-section">
+        <RevealSection className="newsletter-section">
           <div>
             <p className="section-kicker">The Streewise letter</p>
             <h2>Good things,<br /><em>occasionally.</em></h2>
@@ -323,7 +370,7 @@ function App() {
             </div>
             <p>New releases, studio notes and 10% off your first order.</p>
           </form>
-        </section>
+        </RevealSection>
       </main>
 
       <footer className="site-footer">

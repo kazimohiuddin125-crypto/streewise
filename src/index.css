@@ -131,7 +131,32 @@ p, h1, h2, h3 { margin: 0; }
   display: flex;
   flex-direction: column;
   justify-content: center;
+  overflow: hidden;
   padding: 8vw 10vw 7vw;
+  position: relative;
+}
+
+.hero-copy > *:not(.hero-3d-scene) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-3d-scene {
+  aspect-ratio: 1;
+  opacity: .16;
+  pointer-events: none;
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(42%, 360px);
+  z-index: 0;
+}
+
+.hero-3d-scene canvas {
+  display: block;
+  height: 100% !important;
+  width: 100% !important;
 }
 
 .eyebrow,
@@ -245,6 +270,8 @@ h1 em, h2 em {
   min-height: 650px;
   overflow: hidden;
   position: relative;
+  transform-origin: center;
+  will-change: transform;
 }
 
 .hero-visual > img {
@@ -401,6 +428,26 @@ h2 { font-size: clamp(37px, 4.2vw, 62px); }
   gap: 52px 15px;
   grid-template-columns: repeat(3, 1fr);
   padding-top: 30px;
+}
+
+.product-tilt {
+  min-width: 0;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.product-tilt:hover {
+  position: relative;
+  z-index: 2;
+}
+
+.product-tilt .product-card {
+  height: 100%;
+  transition: box-shadow .35s ease;
+}
+
+.product-tilt:hover .product-card {
+  box-shadow: 0 24px 48px rgba(20, 20, 20, .12);
 }
 
 .product-image-wrap {
@@ -1471,5 +1518,41 @@ h2 { font-size: clamp(37px, 4.2vw, 62px); }
     position: absolute;
     right: 0;
     top: 4px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-3d-scene {
+    opacity: .1;
+    right: -4%;
+    width: 60%;
+  }
+
+  .hero-visual:hover > img {
+    filter: saturate(.72);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d-scene {
+    display: none;
+  }
+
+  .hero-visual,
+  .product-tilt {
+    box-shadow: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-visual:hover > img,
+  .product-card:hover .product-image {
+    filter: saturate(.72);
+    transform: none !important;
+  }
+
+  .product-tilt:hover .product-card {
+    box-shadow: none;
   }
 }
