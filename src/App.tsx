@@ -102,13 +102,14 @@ function App() {
         <div className="header-actions">
           <button aria-label="Search" onClick={() => setIsSearchOpen(true)}>
             <Search size={19} strokeWidth={1.5} />
-            <span>Search</span>
+            <span className="action-label">Search</span>
           </button>
 
           <button aria-label="Open shopping bag" className="bag-button" onClick={() => setIsBagOpen(true)}>
             <ShoppingBag size={19} strokeWidth={1.5} />
-            <span>Bag ({bag.length})</span>
-          </button>
+            <span className="action-label">Bag ({bag.length})</span>
+                {bag.length > 0 && <span className="bag-count">{bag.length}</span>}
+              </button>
         </div>
       </header>
 
