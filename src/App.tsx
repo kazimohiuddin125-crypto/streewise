@@ -326,47 +326,66 @@ function App() {
         </section>
       </main>
 
-      {/* FOOTER LOGO */}
       <footer className="site-footer">
         <div className="footer-top">
-          <a href="#top" className="footer-brand">
-            <img
-              src="/streewise-logo.jpg"
-              alt="STREEWISE"
-              className="brand-logo-image"
-            />
-          </a>
+          <div className="footer-intro">
+            <p className="footer-kicker"><span /> The Streewise letter</p>
+            <h2>The new<br /><em>everyday.</em></h2>
+          </div>
 
-          <p>Modern uniforms for the in-between.</p>
+          <form className="footer-signup" onSubmit={(event) => event.preventDefault()}>
+            <label htmlFor="footer-email">Stay in the know</label>
+            <div className="footer-email-row">
+              <input id="footer-email" type="email" placeholder="Your email address" required />
+              <button aria-label="Subscribe to the Streewise letter">
+                <ArrowRight size={20} strokeWidth={1.5} />
+              </button>
+            </div>
+            <p>New releases, studio notes and 10% off your first order.</p>
+          </form>
         </div>
 
-        <div className="footer-links">
+        <nav className="footer-links" aria-label="Footer navigation">
           <div>
-            <p>Explore</p>
-            <a href="#shop">Shop all</a>
+            <p>Shop</p>
+            <a href="#shop">All pieces</a>
+            <a href="#shop">New arrivals</a>
+            <a href="#shop">Accessories</a>
+          </div>
+
+          <div>
+            <p>Company</p>
             <a href="#story">Our story</a>
             <a href="#journal">Journal</a>
+            <a href="#top">Contact</a>
           </div>
 
           <div>
-            <p>Client services</p>
-            <a href="#top">Contact</a>
+            <p>Support</p>
             <a href="#top">Shipping & returns</a>
             <a href="#top">Size guide</a>
+            <a href="#top">FAQs</a>
           </div>
 
           <div>
-            <p>Follow</p>
+            <p>Follow us</p>
             <a href="#top">Instagram</a>
             <a href="#top">Pinterest</a>
-            <a href="#top">Tiktok</a>
+            <a href="#top">TikTok</a>
           </div>
-        </div>
+        </nav>
+
+        <a href="#top" className="footer-wordmark" aria-label="Streewise home">
+          <img src="/streewise-logo.png" alt="STREEWISE" />
+        </a>
 
         <div className="footer-bottom">
           <span>© 2024 Streewise Studio</span>
-          <span>New York — London — Dhaka</span>
-          <span>Privacy / Terms</span>
+          <div className="footer-meta">
+            <span>Visa / Mastercard / Apple Pay</span>
+            <a href="#top">Privacy</a>
+            <a href="#top">Terms</a>
+          </div>
         </div>
       </footer>
 
