@@ -246,7 +246,7 @@ function App() {
 
             <div className="hero-visual-top">
               <span>Campaign 01</span>
-              <span>Look 01 / 06</span>
+              <span>Look </span>
             </div>
 
             <div className="hero-visual-bottom">
