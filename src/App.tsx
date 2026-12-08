@@ -232,7 +232,7 @@ function App() {
               <span>01</span>
               <span className="detail-rule" />
               <span>06</span>
-              <span className="detail-caption">The spring edit</span>
+              <span className="detail-caption"></span>
             </div>
           </div>
 
