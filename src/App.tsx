@@ -128,7 +128,7 @@ function App() {
     <div className="site-shell">
       <div className="utility-bar">
         <span>Dhaka </span>
-        <span className="utility-center">Streetwise / New York — London — Dhaka</span>
+        <span className="utility-center">Streetwise / — Dhaka</span>
         <span>EN <ChevronDown size={11} /></span>
       </div>
 
