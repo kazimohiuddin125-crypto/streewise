@@ -127,7 +127,7 @@ function App() {
   return (
     <div className="site-shell">
       <div className="utility-bar">
-        <span>Dhaka </span>
+        <span> </span>
         <span className="utility-center">Streetwise / — Dhaka</span>
         <span>EN <ChevronDown size={11} /></span>
       </div>
