@@ -210,7 +210,7 @@ function App() {
       <main id="top">
         <section className="hero-section">
           <div className="hero-copy">
-            <p className="eyebrow">Spring / Summer 2024 <span /></p>
+            <p className="eyebrow"> <span /></p>
 
             <h1>The new<br /><em>everyday.</em></h1>
 
