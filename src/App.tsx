@@ -127,7 +127,7 @@ function App() {
   return (
     <div className="site-shell">
       <div className="utility-bar">
-        <span>Complimentary shipping on orders over $150</span>
+        <span>Dhaka </span>
         <span className="utility-center">Streetwise / New York — London — Dhaka</span>
         <span>EN <ChevronDown size={11} /></span>
       </div>
