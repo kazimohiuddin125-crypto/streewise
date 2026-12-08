@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { useEffect, useMemo, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import {
   ArrowDownRight,
   ArrowRight,
@@ -16,8 +16,6 @@ import {
 import { RevealSection, TiltSurface } from '@/components/InteractiveMotion';
 import { Accordion, Button, Drawer, ProductCard, SectionHeading } from '@/components/StorefrontPrimitives';
 import { categories, formatPrice, products, type CartItem, type Category, type Product } from '@/data/products';
-
-const ThreeHeroObject = lazy(() => import('@/components/ThreeHeroObject'));
 
 function useLowEndMobile(): boolean {
   const [isLowEndMobile] = useState(() => {
@@ -49,8 +47,6 @@ function App() {
   const prefersReducedMotion = useReducedMotion();
   const isLowEndMobile = useLowEndMobile();
   const enhancementsEnabled = prefersReducedMotion === false && !isLowEndMobile;
-  const heroObjectRef = useRef<HTMLDivElement>(null);
-  const heroObjectInView = useInView(heroObjectRef, { amount: .1 });
 
   const filteredProducts = useMemo(
     () => activeCategory === 'All' ? products : products.filter((product) => product.category === activeCategory),
@@ -132,7 +128,7 @@ function App() {
     <div className="site-shell">
       <div className="utility-bar">
         <span>Complimentary shipping on orders over $150</span>
-        <span className="utility-center">Streewise / New York — London — Dhaka</span>
+        <span className="utility-center">Streetwise / New York — London — Dhaka</span>
         <span>EN <ChevronDown size={11} /></span>
       </div>
 
@@ -189,10 +185,10 @@ function App() {
         </div>
 
         {/* HEADER LOGO */}
-        <a href="#top" className="brand-mark" aria-label="Streewise home">
+        <a href="#top" className="brand-mark" aria-label="Streetwise home">
           <img
             src="/streewise-logo.png"
-            alt="STREEWISE"
+            alt="STREETWISE"
             className="brand-logo-image"
           />
         </a>
@@ -214,14 +210,6 @@ function App() {
       <main id="top">
         <section className="hero-section">
           <div className="hero-copy">
-            <div ref={heroObjectRef} className="hero-3d-scene" aria-hidden="true">
-              {enhancementsEnabled && (
-                <Suspense fallback={null}>
-                  <ThreeHeroObject active={heroObjectInView} />
-                </Suspense>
-              )}
-            </div>
-
             <p className="eyebrow">Spring / Summer 2024 <span /></p>
 
             <h1>The new<br /><em>everyday.</em></h1>
@@ -236,7 +224,7 @@ function App() {
               </Button>
 
               <button className="underlined-button" onClick={() => scrollTo('story')}>
-                Discover Streewise <ArrowDownRight size={16} strokeWidth={1.5} />
+                Discover Streetwise <ArrowDownRight size={16} strokeWidth={1.5} />
               </button>
             </div>
 
@@ -254,7 +242,7 @@ function App() {
             enabled={enhancementsEnabled}
             maxTilt={6}
           >
-            <img src="https://images.pexels.com/photos/36327163/pexels-photo-36327163.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Model wearing a modern black and white Streewise look" />
+            <img src="https://images.pexels.com/photos/36327163/pexels-photo-36327163.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Model wearing a modern black and white Streetwise look" />
 
             <div className="hero-visual-top">
               <span>Campaign 01</span>
@@ -335,14 +323,14 @@ function App() {
         <RevealSection className="story-section" id="story">
           <div className="story-image-wrap">
             <img src="https://images.pexels.com/photos/27411295/pexels-photo-27411295.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Model in a tailored neutral outfit against a modern building" />
-            <span className="story-image-label">Streewise / Visual diary 04</span>
+            <span className="story-image-label">Streetwise / Visual diary 04</span>
           </div>
 
           <div className="story-copy">
             <p className="section-kicker">Our point of view</p>
             <h2>Less noise.<br /><em>More you.</em></h2>
             <p>
-              Streewise is a modern uniform for people who move differently. Thoughtful proportions, honest materials and a little edge — designed in New York, made for everywhere.
+              Streetwise is a modern uniform for people who move differently. Thoughtful proportions, honest materials and a little edge — designed in New York, made for everywhere.
             </p>
             <button className="underlined-button">
               Read our story <ArrowRight size={16} strokeWidth={1.5} />
@@ -395,7 +383,7 @@ function App() {
 
         <RevealSection className="newsletter-section">
           <div>
-            <p className="section-kicker">The Streewise letter</p>
+            <p className="section-kicker">The Streetwise letter</p>
             <h2>Good things,<br /><em>occasionally.</em></h2>
           </div>
 
@@ -415,7 +403,7 @@ function App() {
       <footer className="site-footer">
         <div className="footer-top">
           <div className="footer-intro">
-            <p className="footer-kicker"><span /> The Streewise letter</p>
+            <p className="footer-kicker"><span /> The Streetwise letter</p>
             <h2>The new<br /><em>everyday.</em></h2>
           </div>
 
@@ -423,7 +411,7 @@ function App() {
             <label htmlFor="footer-email">Stay in the know</label>
             <div className="footer-email-row">
               <input id="footer-email" type="email" placeholder="Your email address" required />
-              <button aria-label="Subscribe to the Streewise letter">
+              <button aria-label="Subscribe to the Streetwise letter">
                 <ArrowRight size={20} strokeWidth={1.5} />
               </button>
             </div>
@@ -461,12 +449,12 @@ function App() {
           </div>
         </nav>
 
-        <a href="#top" className="footer-wordmark" aria-label="Streewise home">
-          <img src="/streewise-logo.png" alt="STREEWISE" />
+        <a href="#top" className="footer-wordmark" aria-label="Streetwise home">
+          <img src="/streewise-logo.png" alt="STREETWISE" />
         </a>
 
         <div className="footer-bottom">
-          <span>© 2024 Streewise Studio</span>
+          <span>© 2024 Streetwise Studio</span>
           <div className="footer-meta">
             <span>Visa / Mastercard / Apple Pay</span>
             <a href="#top">Privacy</a>
@@ -479,7 +467,7 @@ function App() {
         <div className="overlay mobile-overlay" onClick={() => setIsMenuOpen(false)}>
           <aside className="mobile-menu" onClick={(event) => event.stopPropagation()}>
             <div className="mobile-menu-top">
-              <img src="/streewise-logo.png" alt="STREEWISE" className="mobile-menu-logo" />
+              <img src="/streewise-logo.png" alt="STREETWISE" className="mobile-menu-logo" />
               <button className="icon-button" onClick={() => setIsMenuOpen(false)} aria-label="Close menu">
                 <X size={20} strokeWidth={1.5} />
               </button>
@@ -527,7 +515,7 @@ function App() {
             <button className="icon-button search-close" onClick={() => setIsSearchOpen(false)} aria-label="Close search">
               <X size={20} strokeWidth={1.5} />
             </button>
-            <p className="section-kicker">Search Streewise</p>
+            <p className="section-kicker">Search Streetwise</p>
             <div className="search-input-wrap">
               <Search size={22} strokeWidth={1.5} />
               <input
