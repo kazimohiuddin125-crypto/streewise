@@ -1,46 +1,23 @@
-import { lazy, Suspense, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
 import {
   ArrowDownRight,
   ArrowRight,
   ChevronDown,
+  CircleHelp,
   Heart,
+  MapPin,
   Menu,
-  Plus,
   Search,
   ShoppingBag,
+  UserRound,
   X,
 } from 'lucide-react';
 import { RevealSection, TiltSurface } from '@/components/InteractiveMotion';
+import { Accordion, Button, Drawer, ProductCard, SectionHeading } from '@/components/StorefrontPrimitives';
+import { categories, formatPrice, products, type CartItem, type Category, type Product } from '@/data/products';
 
 const ThreeHeroObject = lazy(() => import('@/components/ThreeHeroObject'));
-
-type Category = 'All' | 'Outerwear' | 'Tops' | 'Bottoms' | 'Accessories';
-
-type Product = {
-  id: number;
-  name: string;
-  category: Exclude<Category, 'All'>;
-  price: number;
-  image: string;
-  color: string;
-  badge?: string;
-};
-
-const products: Product[] = [
-  { id: 1, name: 'Arc Shell Jacket', category: 'Outerwear', price: 189, color: 'Black / Stone', badge: 'New arrival', image: 'https://images.pexels.com/photos/36327163/pexels-photo-36327163.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
-  { id: 2, name: 'Studio Heavy Tee', category: 'Tops', price: 64, color: 'Soft white', image: 'https://images.pexels.com/photos/13094233/pexels-photo-13094233.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
-  { id: 3, name: 'Uniform Cargo', category: 'Bottoms', price: 118, color: 'Dust olive', image: 'https://images.pexels.com/photos/11232181/pexels-photo-11232181.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
-  { id: 4, name: 'Frame Blazer', category: 'Outerwear', price: 212, color: 'Charcoal', image: 'https://images.pexels.com/photos/5432169/pexels-photo-5432169.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
-  { id: 5, name: 'Core Rib Tank', category: 'Tops', price: 48, color: 'Natural white', image: 'https://images.pexels.com/photos/31132019/pexels-photo-31132019.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
-  { id: 6, name: 'No. 04 Cap', category: 'Accessories', price: 42, color: 'Faded black', image: 'https://images.pexels.com/photos/20248583/pexels-photo-20248583.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
-];
-
-const categories: Category[] = ['All', 'Outerwear', 'Tops', 'Bottoms', 'Accessories'];
-
-function formatPrice(price: number) {
-  return `${price.toFixed(2)}`;
-}
 
 function useLowEndMobile(): boolean {
   const [isLowEndMobile] = useState(() => {
@@ -62,10 +39,14 @@ function useLowEndMobile(): boolean {
 function App() {
   const [activeCategory, setActiveCategory] = useState<Category>('All');
   const [wishlist, setWishlist] = useState<number[]>([]);
-  const [bag, setBag] = useState<Product[]>([]);
+  const [bag, setBag] = useState<CartItem[]>([]);
   const [isBagOpen, setIsBagOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isShopMenuOpen, setIsShopMenuOpen] = useState(false);
+  const [isCollectionsOpen, setIsCollectionsOpen] = useState(false);
+  const [isHeaderScrolled, setIsHeaderScrolled] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const prefersReducedMotion = useReducedMotion();
   const isLowEndMobile = useLowEndMobile();
   const enhancementsEnabled = prefersReducedMotion === false && !isLowEndMobile;
@@ -76,6 +57,49 @@ function App() {
     () => activeCategory === 'All' ? products : products.filter((product) => product.category === activeCategory),
     [activeCategory],
   );
+  const searchResults = useMemo(() => {
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    if (!normalizedQuery) {
+      return products.slice(0, 4);
+    }
+
+    return products.filter((product) => `${product.name} ${product.category} ${product.color}`.toLowerCase().includes(normalizedQuery)).slice(0, 4);
+  }, [searchQuery]);
+  const bagCount = bag.reduce((total, item) => total + item.quantity, 0);
+  const bagTotal = bag.reduce((total, item) => total + item.price * item.quantity, 0);
+  const shippingProgress = Math.min((bagTotal / 150) * 100, 100);
+
+  useEffect(() => {
+    const handleScroll = (): void => setIsHeaderScrolled(window.scrollY > 12);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!isMenuOpen && !isSearchOpen && !isBagOpen) {
+      return undefined;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key !== 'Escape') {
+        return;
+      }
+
+      setIsMenuOpen(false);
+      setIsSearchOpen(false);
+      setIsBagOpen(false);
+      setIsShopMenuOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isBagOpen, isMenuOpen, isSearchOpen]);
 
   const toggleWishlist = (productId: number) => {
     setWishlist((current) => current.includes(productId)
@@ -84,16 +108,26 @@ function App() {
   };
 
   const addToBag = (product: Product) => {
-    setBag((current) => current.some((item) => item.id === product.id) ? current : [...current, product]);
+    setBag((current) => current.some((item) => item.id === product.id)
+      ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item)
+      : [...current, { ...product, quantity: 1 }]);
     setIsBagOpen(true);
+  };
+
+  const updateQuantity = (productId: number, change: number): void => {
+    setBag((current) => current
+      .map((item) => item.id === productId ? { ...item, quantity: item.quantity + change } : item)
+      .filter((item) => item.quantity > 0));
+  };
+
+  const removeFromBag = (productId: number): void => {
+    setBag((current) => current.filter((item) => item.id !== productId));
   };
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     setIsMenuOpen(false);
   };
-
-  const bagTotal = bag.reduce((total, product) => total + product.price, 0);
 
   return (
     <div className="site-shell">
@@ -103,14 +137,53 @@ function App() {
         <span>EN <ChevronDown size={11} /></span>
       </div>
 
-      <header className="site-header">
+      <header
+        className={`site-header ${isHeaderScrolled ? 'is-scrolled' : ''}`}
+        onMouseLeave={() => setIsShopMenuOpen(false)}
+      >
         <div className="header-left">
           <button className="mobile-menu-button" aria-label="Open menu" onClick={() => setIsMenuOpen(true)}>
             <Menu size={20} strokeWidth={1.5} />
           </button>
 
           <nav className="desktop-nav" aria-label="Main navigation">
-            <button onClick={() => scrollTo('shop')}>Shop</button>
+            <div className="shop-nav-item" onMouseEnter={() => setIsShopMenuOpen(true)}>
+              <button onClick={() => scrollTo('shop')}>Shop <ChevronDown size={12} strokeWidth={1.5} /></button>
+              {isShopMenuOpen && (
+                <div className="mega-menu" onMouseEnter={() => setIsShopMenuOpen(true)}>
+                  <div className="mega-menu-links">
+                    <div>
+                      <p>Collections</p>
+                      <a href="#shop" onClick={() => setIsShopMenuOpen(false)}>All pieces</a>
+                      <a href="#shop" onClick={() => setIsShopMenuOpen(false)}>New arrivals</a>
+                      <a href="#shop" onClick={() => setIsShopMenuOpen(false)}>Everyday layers</a>
+                    </div>
+                    <div>
+                      <p>Shop by category</p>
+                      <a href="#shop" onClick={() => setActiveCategory('Outerwear')}>Outerwear</a>
+                      <a href="#shop" onClick={() => setActiveCategory('Tops')}>Tops</a>
+                      <a href="#shop" onClick={() => setActiveCategory('Accessories')}>Accessories</a>
+                    </div>
+                    <div>
+                      <p>Need to know</p>
+                      <a href="#top">Size guide</a>
+                      <a href="#top">Shipping & returns</a>
+                      <a href="#top">Contact us</a>
+                    </div>
+                  </div>
+                  <div className="mega-menu-cards">
+                    <a href="#shop" className="mega-menu-card">
+                      <img src={products[0].image} alt="New season outerwear" />
+                      <span>New in <ArrowRight size={14} /></span>
+                    </a>
+                    <a href="#shop" className="mega-menu-card">
+                      <img src={products[3].image} alt="Tailored Streetwise pieces" />
+                      <span>Best sellers <ArrowRight size={14} /></span>
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
             <button onClick={() => scrollTo('story')}>Our story</button>
             <button onClick={() => scrollTo('journal')}>Journal</button>
           </nav>
@@ -126,16 +199,16 @@ function App() {
         </a>
 
         <div className="header-actions">
-          <button aria-label="Search" onClick={() => setIsSearchOpen(true)}>
+          <button aria-label="Search" onClick={() => { setSearchQuery(''); setIsSearchOpen(true); }}>
             <Search size={19} strokeWidth={1.5} />
             <span className="action-label">Search</span>
           </button>
 
           <button aria-label="Open shopping bag" className="bag-button" onClick={() => setIsBagOpen(true)}>
             <ShoppingBag size={19} strokeWidth={1.5} />
-            <span className="action-label">Bag ({bag.length})</span>
-                {bag.length > 0 && <span className="bag-count">{bag.length}</span>}
-              </button>
+            <span className="action-label">Bag ({bagCount})</span>
+            {bagCount > 0 && <span className="bag-count">{bagCount}</span>}
+          </button>
         </div>
       </header>
 
