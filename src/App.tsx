@@ -44,6 +44,7 @@ function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isShopMenuOpen, setIsShopMenuOpen] = useState(false);
+  const [isCollectionsOpen, setIsCollectionsOpen] = useState(false);
   const [isHeaderScrolled, setIsHeaderScrolled] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const prefersReducedMotion = useReducedMotion();
@@ -231,9 +232,9 @@ function App() {
             </p>
 
             <div className="hero-actions">
-              <Button className="primary-button" onClick={() => scrollTo('shop')}>
+              <button className="primary-button" onClick={() => scrollTo('shop')}>
                 Shop the collection <ArrowRight size={16} strokeWidth={1.5} />
-              </Button>
+              </button>
 
               <button className="underlined-button" onClick={() => scrollTo('story')}>
                 Discover Streewise <ArrowDownRight size={16} strokeWidth={1.5} />
@@ -287,11 +288,15 @@ function App() {
         </RevealSection>
 
         <RevealSection className="shop-section" id="shop">
-          <SectionHeading
-            description="Six pieces. Infinite combinations. Everything you need for a life in motion."
-            eyebrow="The collection"
-            title="Essentials / 01"
-          />
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">The collection</p>
+              <h2>Essentials / 01</h2>
+            </div>
+            <p className="section-intro">
+              Six pieces. Infinite combinations. Everything you need for a life in motion.
+            </p>
+          </div>
 
           <div className="shop-toolbar">
             <div className="category-tabs" role="tablist" aria-label="Product categories">
@@ -313,14 +318,43 @@ function App() {
 
           <div className="product-grid">
             {filteredProducts.map((product) => (
-              <ProductCard
+              <TiltSurface
+                className="product-tilt"
                 enabled={enhancementsEnabled}
-                isWishlisted={wishlist.includes(product.id)}
+                hoverScale={1.02}
                 key={product.id}
-                onAddToBag={addToBag}
-                onToggleWishlist={toggleWishlist}
-                product={product}
-              />
+                maxTilt={5}
+              >
+                <article className="product-card">
+                <div className="product-image-wrap">
+                  <img src={product.image} alt={product.name} className="product-image" />
+
+                  {product.badge && <span className="product-badge">{product.badge}</span>}
+
+                  <button
+                    className={`wishlist-button ${wishlist.includes(product.id) ? 'liked' : ''}`}
+                    aria-label={`${wishlist.includes(product.id) ? 'Remove' : 'Add'} ${product.name} ${wishlist.includes(product.id) ? 'from' : 'to'} wishlist`}
+                    onClick={() => toggleWishlist(product.id)}
+                  >
+                    <Heart size={17} fill={wishlist.includes(product.id) ? 'currentColor' : 'none'} strokeWidth={1.5} />
+                  </button>
+
+                  <button className="quick-add" onClick={() => addToBag(product)}>
+                    Add to bag <Plus size={15} strokeWidth={1.5} />
+                  </button>
+                </div>
+
+                <div className="product-info">
+                  <div>
+                    <p className="product-number">0{product.id}</p>
+                    <h3>{product.name}</h3>
+                    <p className="product-color">{product.color}</p>
+                  </div>
+
+                  <strong>{formatPrice(product.price)}</strong>
+                </div>
+                </article>
+              </TiltSurface>
             ))}
           </div>
 
@@ -475,135 +509,130 @@ function App() {
         </div>
       </footer>
 
+      {/* MOBILE MENU */}
       {isMenuOpen && (
         <div className="overlay mobile-overlay" onClick={() => setIsMenuOpen(false)}>
           <aside className="mobile-menu" onClick={(event) => event.stopPropagation()}>
-            <div className="mobile-menu-top">
-              <img src="/streewise-logo.png" alt="STREEWISE" className="mobile-menu-logo" />
-              <button className="icon-button" onClick={() => setIsMenuOpen(false)} aria-label="Close menu">
-                <X size={20} strokeWidth={1.5} />
-              </button>
-            </div>
+            <button
+              className="close-button"
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Close menu"
+            >
+              <X size={21} strokeWidth={1.5} />
+            </button>
 
-            <nav className="mobile-menu-nav" aria-label="Mobile navigation">
-              <Accordion label="Collections">
-                <div className="mobile-submenu">
-                  <a href="#shop" onClick={() => { setActiveCategory('All'); setIsMenuOpen(false); }}>All pieces</a>
-                  <a href="#shop" onClick={() => { setActiveCategory('Outerwear'); setIsMenuOpen(false); }}>Outerwear</a>
-                  <a href="#shop" onClick={() => { setActiveCategory('Tops'); setIsMenuOpen(false); }}>Tops</a>
-                  <a href="#shop" onClick={() => { setActiveCategory('Accessories'); setIsMenuOpen(false); }}>Accessories</a>
-                </div>
-              </Accordion>
-              <a className="mobile-sale-link" href="#shop" onClick={() => { setActiveCategory('All'); setIsMenuOpen(false); }}>
-                <span>Sale</span><ArrowRight size={18} strokeWidth={1.5} />
-              </a>
+            <img
+              src="/streewise-logo.jpg"
+              alt="STREEWISE"
+              className="brand-logo-image"
+            />
+
+            <nav>
+              <button onClick={() => scrollTo('shop')}>Shop <ArrowRight size={18} /></button>
+              <button onClick={() => scrollTo('story')}>Our story <ArrowRight size={18} /></button>
+              <button onClick={() => scrollTo('journal')}>Journal <ArrowRight size={18} /></button>
             </nav>
-
-            <div className="mobile-menu-tiles">
-              <a href="#shop" className="mobile-menu-tile" onClick={() => setIsMenuOpen(false)}>
-                <img src={products[0].image} alt="New season outerwear" />
-                <span>New in <ArrowRight size={14} /></span>
-              </a>
-              <a href="#shop" className="mobile-menu-tile" onClick={() => setIsMenuOpen(false)}>
-                <img src={products[3].image} alt="Streetwise best sellers" />
-                <span>Best seller <ArrowRight size={14} /></span>
-              </a>
-            </div>
-
-            <div className="mobile-menu-secondary">
-              <a href="#top" onClick={() => setIsMenuOpen(false)}><UserRound size={17} /> Account / Sign in</a>
-              <a href="#top" onClick={() => setIsMenuOpen(false)}><Heart size={17} /> Wishlist {wishlist.length > 0 && <span>({wishlist.length})</span>}</a>
-              <a href="#top" onClick={() => setIsMenuOpen(false)}><CircleHelp size={17} /> Help & FAQs</a>
-              <a href="#top" onClick={() => setIsMenuOpen(false)}><MapPin size={17} /> Store locator</a>
-              <a href="#top" onClick={() => setIsMenuOpen(false)}><ArrowRight size={17} /> Contact</a>
-            </div>
           </aside>
         </div>
       )}
 
+      {/* SEARCH */}
       {isSearchOpen && (
         <div className="overlay search-overlay" onClick={() => setIsSearchOpen(false)}>
           <div className="search-modal" onClick={(event) => event.stopPropagation()}>
-            <button className="icon-button search-close" onClick={() => setIsSearchOpen(false)} aria-label="Close search">
-              <X size={20} strokeWidth={1.5} />
+            <button
+              className="close-button"
+              onClick={() => setIsSearchOpen(false)}
+              aria-label="Close search"
+            >
+              <X size={21} strokeWidth={1.5} />
             </button>
+
             <p className="section-kicker">Search Streewise</p>
+
             <div className="search-input-wrap">
-              <Search size={22} strokeWidth={1.5} />
-              <input
-                autoFocus
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Search the collection"
-              />
+              <Search size={19} strokeWidth={1.5} />
+              <input autoFocus placeholder="Search the collection" />
             </div>
-            <div className="popular-searches">
-              <span>Popular</span>
-              {['Jackets', 'New arrivals', 'Everyday layers'].map((term) => (
-                <button key={term} onClick={() => setSearchQuery(term)}>{term}</button>
-              ))}
-            </div>
-            <div className="search-results">
-              <div className="search-results-heading">
-                <span>{searchQuery ? 'Matches' : 'Explore the collection'}</span>
-                <span>{searchResults.length} pieces</span>
-              </div>
-              {searchResults.length > 0 ? searchResults.map((product) => (
-                <a href="#shop" className="search-result" key={product.id} onClick={() => setIsSearchOpen(false)}>
-                  <img src={product.image} alt={product.name} />
-                  <span><strong>{product.name}</strong><small>{product.category} / {formatPrice(product.price)}</small></span>
-                  <ArrowRight size={16} strokeWidth={1.5} />
-                </a>
-              )) : <p className="search-empty">No pieces matched that search.</p>}
-            </div>
+
+            <p className="search-hint">Try “jacket”, “new arrivals” or “studio”.</p>
           </div>
         </div>
       )}
 
-      <Drawer eyebrow="Your selection" onClose={() => setIsBagOpen(false)} open={isBagOpen} title={`Bag (${bagCount})`} className="bag-drawer">
-        {bag.length === 0 ? (
-          <div className="empty-bag">
-            <ShoppingBag size={31} strokeWidth={1.2} />
-            <p>Your bag is waiting for something good.</p>
-            <button className="underlined-button" onClick={() => { setIsBagOpen(false); scrollTo('shop'); }}>
-              Start shopping <ArrowRight size={16} />
-            </button>
-          </div>
-        ) : (
-          <>
-            <div className="bag-items">
-              {bag.map((item) => (
-                <div className="bag-item" key={item.id}>
-                  <img src={item.image} alt={item.name} />
-                  <div className="bag-item-info">
-                    <h3>{item.name}</h3>
-                    <p>{item.color}</p>
-                    <strong>{formatPrice(item.price * item.quantity)}</strong>
-                    <div className="quantity-stepper" aria-label={`Quantity for ${item.name}`}>
-                      <button onClick={() => updateQuantity(item.id, -1)} aria-label={`Decrease ${item.name} quantity`}>−</button>
-                      <span>{item.quantity}</span>
-                      <button onClick={() => updateQuantity(item.id, 1)} aria-label={`Increase ${item.name} quantity`}>+</button>
+      {/* SHOPPING BAG */}
+      {isBagOpen && (
+        <div className="overlay bag-overlay" onClick={() => setIsBagOpen(false)}>
+          <aside className="bag-drawer" onClick={(event) => event.stopPropagation()}>
+            <div className="drawer-header">
+              <div>
+                <p className="section-kicker">Your selection</p>
+                <h2>Bag ({bag.length})</h2>
+              </div>
+
+              <button
+                className="close-button"
+                onClick={() => setIsBagOpen(false)}
+                aria-label="Close shopping bag"
+              >
+                <X size={21} strokeWidth={1.5} />
+              </button>
+            </div>
+
+            {bag.length === 0 ? (
+              <div className="empty-bag">
+                <ShoppingBag size={31} strokeWidth={1.2} />
+                <p>Your bag is waiting for something good.</p>
+                <button
+                  className="underlined-button"
+                  onClick={() => {
+                    setIsBagOpen(false);
+                    scrollTo('shop');
+                  }}
+                >
+                  Start shopping <ArrowRight size={16} />
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="bag-items">
+                  {bag.map((product) => (
+                    <div className="bag-item" key={product.id}>
+                      <img src={product.image} alt={product.name} />
+
+                      <div>
+                        <h3>{product.name}</h3>
+                        <p>{product.color}</p>
+                        <strong>{formatPrice(product.price)}</strong>
+                      </div>
+
+                      <button
+                        aria-label={`Remove ${product.name}`}
+                        onClick={() => setBag((current) => current.filter((item) => item.id !== product.id))}
+                      >
+                        <X size={15} />
+                      </button>
                     </div>
+                  ))}
+                </div>
+
+                <div className="bag-summary">
+                  <div>
+                    <span>Subtotal</span>
+                    <strong>{formatPrice(bagTotal)}</strong>
                   </div>
-                  <button className="bag-remove" aria-label={`Remove ${item.name}`} onClick={() => removeFromBag(item.id)}>
-                    <X size={15} />
+
+                  <p>Shipping and taxes calculated at checkout.</p>
+
+                  <button className="checkout-button">
+                    Checkout <ArrowRight size={16} />
                   </button>
                 </div>
-              ))}
-            </div>
-            <div className="bag-summary">
-              <div className="shipping-progress-copy">
-                <span>{shippingProgress >= 100 ? 'You unlocked complimentary shipping' : `Add ${formatPrice(Math.max(150 - bagTotal, 0))} for complimentary shipping`}</span>
-                <strong>{Math.round(shippingProgress)}%</strong>
-              </div>
-              <div className="shipping-progress"><span style={{ width: `${shippingProgress}%` }} /></div>
-              <div className="bag-total-row"><span>Subtotal</span><strong>{formatPrice(bagTotal)}</strong></div>
-              <p>Shipping and taxes calculated at checkout.</p>
-              <Button className="checkout-button">Checkout <ArrowRight size={16} /></Button>
-            </div>
-          </>
-        )}
-      </Drawer>
+              </>
+            )}
+          </aside>
+        </div>
+      )}
     </div>
   );
 }
