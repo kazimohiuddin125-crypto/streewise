@@ -6,6 +6,8 @@ import {
   ChevronDown,
   CircleHelp,
   Heart,
+  Home,
+  LayoutGrid,
   MapPin,
   Menu,
   Search,
@@ -36,6 +38,7 @@ function useLowEndMobile(): boolean {
 
 function App() {
   const [activeCategory, setActiveCategory] = useState<Category>('All');
+  const [activeTab, setActiveTab] = useState<'home' | 'shop' | 'saved'>('home');
   const [wishlist, setWishlist] = useState<number[]>([]);
   const [bag, setBag] = useState<CartItem[]>([]);
   const [isBagOpen, setIsBagOpen] = useState(false);
@@ -48,10 +51,10 @@ function App() {
   const isLowEndMobile = useLowEndMobile();
   const enhancementsEnabled = prefersReducedMotion === false && !isLowEndMobile;
 
-  const filteredProducts = useMemo(
-    () => activeCategory === 'All' ? products : products.filter((product) => product.category === activeCategory),
-    [activeCategory],
-  );
+  const filteredProducts = useMemo(() => {
+    const base = activeCategory === 'All' ? products : products.filter((product) => product.category === activeCategory);
+    return activeTab === 'saved' ? base.filter((product) => wishlist.includes(product.id)) : base;
+  }, [activeCategory, activeTab, wishlist]);
   const searchResults = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
     if (!normalizedQuery) {
@@ -124,6 +127,13 @@ function App() {
     setIsMenuOpen(false);
   };
 
+  const selectCategory = (category: Category) => {
+    setActiveCategory(category);
+    if (activeTab === 'saved') {
+      setActiveTab('shop');
+    }
+  };
+
   return (
     <div className="site-shell">
       <div className="utility-bar">
@@ -155,9 +165,9 @@ function App() {
                     </div>
                     <div>
                       <p>Shop by category</p>
-                      <a href="#shop" onClick={() => setActiveCategory('Outerwear')}>Outerwear</a>
-                      <a href="#shop" onClick={() => setActiveCategory('Tops')}>Tops</a>
-                      <a href="#shop" onClick={() => setActiveCategory('Accessories')}>Accessories</a>
+                      <a href="#shop" onClick={() => selectCategory('Outerwear')}>Outerwear</a>
+                      <a href="#shop" onClick={() => selectCategory('Tops')}>Tops</a>
+                      <a href="#shop" onClick={() => selectCategory('Accessories')}>Accessories</a>
                     </div>
                     <div>
                       <p>Need to know</p>
@@ -278,7 +288,7 @@ function App() {
           <SectionHeading
             description="Six pieces. Infinite combinations. Everything you need for a life in motion."
             eyebrow="The collection"
-            title="Essentials / 01"
+            title={activeTab === 'saved' ? 'Saved / 01' : 'Essentials / 01'}
           />
 
           <div className="shop-toolbar">
@@ -287,7 +297,7 @@ function App() {
                 <button
                   key={category}
                   className={activeCategory === category ? 'active' : ''}
-                  onClick={() => setActiveCategory(category)}
+                  onClick={() => selectCategory(category)}
                 >
                   {category}
                 </button>
@@ -312,9 +322,16 @@ function App() {
             ))}
           </div>
 
+          {activeTab === 'saved' && filteredProducts.length === 0 && (
+            <p className="saved-empty">No saved pieces yet. Tap the heart on any product to save it.</p>
+          )}
+
           <div className="view-all-row">
             <span>{filteredProducts.length} products</span>
-            <button className="underlined-button" onClick={() => setActiveCategory('All')}>
+            <button
+              className="underlined-button"
+              onClick={() => { setActiveCategory('All'); setActiveTab('shop'); }}
+            >
               View all pieces <ArrowRight size={16} strokeWidth={1.5} />
             </button>
           </div>
@@ -476,13 +493,13 @@ function App() {
             <nav className="mobile-menu-nav" aria-label="Mobile navigation">
               <Accordion label="Collections">
                 <div className="mobile-submenu">
-                  <a href="#shop" onClick={() => { setActiveCategory('All'); setIsMenuOpen(false); }}>All pieces</a>
-                  <a href="#shop" onClick={() => { setActiveCategory('Outerwear'); setIsMenuOpen(false); }}>Outerwear</a>
-                  <a href="#shop" onClick={() => { setActiveCategory('Tops'); setIsMenuOpen(false); }}>Tops</a>
-                  <a href="#shop" onClick={() => { setActiveCategory('Accessories'); setIsMenuOpen(false); }}>Accessories</a>
+                  <a href="#shop" onClick={() => { selectCategory('All'); setIsMenuOpen(false); }}>All pieces</a>
+                  <a href="#shop" onClick={() => { selectCategory('Outerwear'); setIsMenuOpen(false); }}>Outerwear</a>
+                  <a href="#shop" onClick={() => { selectCategory('Tops'); setIsMenuOpen(false); }}>Tops</a>
+                  <a href="#shop" onClick={() => { selectCategory('Accessories'); setIsMenuOpen(false); }}>Accessories</a>
                 </div>
               </Accordion>
-              <a className="mobile-sale-link" href="#shop" onClick={() => { setActiveCategory('All'); setIsMenuOpen(false); }}>
+              <a className="mobile-sale-link" href="#shop" onClick={() => { selectCategory('All'); setIsMenuOpen(false); }}>
                 <span>Sale</span><ArrowRight size={18} strokeWidth={1.5} />
               </a>
             </nav>
@@ -592,6 +609,38 @@ function App() {
           </>
         )}
       </Drawer>
+
+      {/* FLOATING BOTTOM TAB BAR (mobile only) */}
+      <nav className="mobile-tabbar" aria-label="Quick navigation">
+        <button
+          className={activeTab === 'home' ? 'active' : ''}
+          onClick={() => { setActiveTab('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+        >
+          <Home size={20} strokeWidth={1.5} />
+          <span>Home</span>
+        </button>
+
+        <button
+          className={activeTab === 'shop' ? 'active' : ''}
+          onClick={() => { setActiveTab('shop'); setActiveCategory('All'); scrollTo('shop'); }}
+        >
+          <LayoutGrid size={20} strokeWidth={1.5} />
+          <span>Shop</span>
+        </button>
+
+        <button
+          className={activeTab === 'saved' ? 'active' : ''}
+          onClick={() => { setActiveTab('saved'); setActiveCategory('All'); scrollTo('shop'); }}
+        >
+          <Heart size={20} strokeWidth={1.5} />
+          <span>Saved{wishlist.length > 0 ? ` (${wishlist.length})` : ''}</span>
+        </button>
+
+        <button onClick={() => setIsBagOpen(true)}>
+          <ShoppingBag size={20} strokeWidth={1.5} />
+          <span>Bag{bagCount > 0 ? ` (${bagCount})` : ''}</span>
+        </button>
+      </nav>
     </div>
   );
 }
