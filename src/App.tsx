@@ -245,7 +245,7 @@ function App() {
             <img src="https://images.pexels.com/photos/36327163/pexels-photo-36327163.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Model wearing a modern black and white Streetwise look" />
 
             <div className="hero-visual-top">
-              <span>Campaign 01</span>
+              <span>Campaign </span>
               <span>Look </span>
             </div>
 
