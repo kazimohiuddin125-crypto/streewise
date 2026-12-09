@@ -124,7 +124,7 @@ type ProductCardProps = {
   enabled: boolean;
   isWishlisted: boolean;
   onAddToBag: (product: Product, size?: string) => void;
-  onQuickView: (productId: number) => void;
+  onQuickView?: (productId: number) => void;
   onToggleWishlist: (productId: number) => void;
   product: Product;
 };
@@ -167,13 +167,15 @@ export function ProductCard({ enabled, isWishlisted, onAddToBag, onQuickView, on
             <Heart fill={isWishlisted ? 'currentColor' : 'none'} size={17} strokeWidth={1.5} />
           </button>
 
-          <button
-            aria-label={`Quick view ${product.name}`}
-            className="quick-view-button"
-            onClick={() => onQuickView(product.id)}
-          >
-            <Eye size={16} strokeWidth={1.5} />
-          </button>
+          {onQuickView && (
+            <button
+              aria-label={`Quick view ${product.name}`}
+              className="quick-view-button"
+              onClick={() => onQuickView(product.id)}
+            >
+              <Eye size={16} strokeWidth={1.5} />
+            </button>
+          )}
 
           {isSizePickerOpen ? (
             <div className="size-picker">

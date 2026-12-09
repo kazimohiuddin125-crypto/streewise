@@ -11,28 +11,28 @@ export const categoryTiles: CategoryTile[] = [
     id: 'dropshoulder',
     title: 'Dropshoulder',
     count: 12,
-    image: 'https://images.pexels.com/photos/4422970/pexels-photo-4422970.jpeg?auto=compress&cs=tinysrgb&h=900&w=720',
+    image: 'https://images.pexels.com/photos/12204428/pexels-photo-12204428.jpeg?auto=compress&cs=tinysrgb&h=900&w=720',
     categoryLabel: 'Tops',
   },
   {
     id: 'oversized',
     title: 'Oversized',
     count: 9,
-    image: 'https://images.pexels.com/photos/7479818/pexels-photo-7479818.jpeg?auto=compress&cs=tinysrgb&h=900&w=720',
+    image: 'https://images.pexels.com/photos/8960117/pexels-photo-8960117.jpeg?auto=compress&cs=tinysrgb&h=900&w=720',
     categoryLabel: 'Tops',
   },
   {
     id: 'outerwear',
     title: 'Outerwear',
     count: 14,
-    image: 'https://images.pexels.com/photos/36327163/pexels-photo-36327163.jpeg?auto=compress&cs=tinysrgb&h=900&w=720',
+    image: 'https://images.pexels.com/photos/17459731/pexels-photo-17459731.jpeg?auto=compress&cs=tinysrgb&h=900&w=720',
     categoryLabel: 'Outerwear',
   },
   {
     id: 'trousers',
     title: 'Trousers',
     count: 10,
-    image: 'https://images.pexels.com/photos/11232181/pexels-photo-11232181.jpeg?auto=compress&cs=tinysrgb&h=900&w=720',
+    image: 'https://images.pexels.com/photos/7393316/pexels-photo-7393316.jpeg?auto=compress&cs=tinysrgb&h=900&w=720',
     categoryLabel: 'Bottoms',
   },
 ];
@@ -47,27 +47,27 @@ export const heroLooks: HeroLook[] = [
   {
     id: 1,
     productRef: 1,
-    image: 'https://images.pexels.com/photos/36327163/pexels-photo-36327163.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880',
+    image: 'https://images.pexels.com/photos/17459731/pexels-photo-17459731.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880',
   },
   {
     id: 2,
     productRef: 4,
-    image: 'https://images.pexels.com/photos/27869836/pexels-photo-27869836.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880',
+    image: 'https://images.pexels.com/photos/10326143/pexels-photo-10326143.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880',
   },
   {
     id: 3,
     productRef: 8,
-    image: 'https://images.pexels.com/photos/7479818/pexels-photo-7479818.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880',
+    image: 'https://images.pexels.com/photos/8960117/pexels-photo-8960117.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880',
   },
   {
     id: 4,
     productRef: 5,
-    image: 'https://images.pexels.com/photos/31132019/pexels-photo-31132019.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880',
+    image: 'https://images.pexels.com/photos/3965575/pexels-photo-3965575.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880',
   },
   {
     id: 5,
     productRef: 7,
-    image: 'https://images.pexels.com/photos/4422970/pexels-photo-4422970.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880',
+    image: 'https://images.pexels.com/photos/12204428/pexels-photo-12204428.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880',
   },
 ];
 
@@ -98,7 +98,7 @@ export const lookHotspots: LookHotspot[] = [
   { id: 3, x: 47, y: 78, productRef: 9 },
 ];
 
-export const shopTheLookImage = 'https://images.pexels.com/photos/27869836/pexels-photo-27869836.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880';
+export const shopTheLookImage = 'https://images.pexels.com/photos/18299870/pexels-photo-18299870.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880';
 
 export type BrandFact = {
   id: string;
@@ -113,9 +113,9 @@ export const brandFacts: BrandFact[] = [
   { id: 'days', value: 30, suffix: '', label: 'Day no-questions returns' },
 ];
 
-export const brandStoryImage = 'https://images.pexels.com/photos/29132572/pexels-photo-29132572.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880';
+export const brandStoryImage = 'https://images.pexels.com/photos/16282685/pexels-photo-16282685.jpeg?auto=compress&cs=tinysrgb&h=1100&w=880';
 
-export const editorialBannerImage = 'https://images.pexels.com/photos/36624450/pexels-photo-36624450.jpeg?auto=compress&cs=tinysrgb&h=1300&w=1600';
+export const editorialBannerImage = 'https://images.pexels.com/photos/37783266/pexels-photo-37783266.jpeg?auto=compress&cs=tinysrgb&h=1300&w=1600';
 
 export type SampleReview = {
   id: number;
@@ -146,12 +146,12 @@ export const sampleReviews: SampleReview[] = [
 ];
 
 export const instagramImages: string[] = [
-  'https://images.pexels.com/photos/8070398/pexels-photo-8070398.jpeg?auto=compress&cs=tinysrgb&h=600&w=600',
-  'https://images.pexels.com/photos/27383816/pexels-photo-27383816.jpeg?auto=compress&cs=tinysrgb&h=600&w=600',
-  'https://images.pexels.com/photos/19222080/pexels-photo-19222080.jpeg?auto=compress&cs=tinysrgb&h=600&w=600',
-  'https://images.pexels.com/photos/30471956/pexels-photo-30471956.jpeg?auto=compress&cs=tinysrgb&h=600&w=600',
-  'https://images.pexels.com/photos/10211651/pexels-photo-10211651.jpeg?auto=compress&cs=tinysrgb&h=600&w=600',
-  'https://images.pexels.com/photos/20837194/pexels-photo-20837194.jpeg?auto=compress&cs=tinysrgb&h=600&w=600',
+  'https://images.pexels.com/photos/596886/pexels-photo-596886.jpeg?auto=compress&cs=tinysrgb&h=600&w=600',
+  'https://images.pexels.com/photos/18299870/pexels-photo-18299870.jpeg?auto=compress&cs=tinysrgb&h=600&w=600',
+  'https://images.pexels.com/photos/15661618/pexels-photo-15661618.jpeg?auto=compress&cs=tinysrgb&h=600&w=600',
+  'https://images.pexels.com/photos/9616745/pexels-photo-9616745.png?auto=compress&cs=tinysrgb&h=600&w=600',
+  'https://images.pexels.com/photos/16453876/pexels-photo-16453876.jpeg?auto=compress&cs=tinysrgb&h=600&w=600',
+  'https://images.pexels.com/photos/2897532/pexels-photo-2897532.jpeg?auto=compress&cs=tinysrgb&h=600&w=600',
 ];
 
 export const marqueeLines = [

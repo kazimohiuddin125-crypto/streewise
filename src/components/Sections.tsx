@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Instagram, RotateCcw, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
-import { ProductCard } from '@/components/StorefrontPrimitives';
+import { ProductCard, ProductCardSkeleton } from '@/components/StorefrontPrimitives';
 import { products, type Product } from '@/data/products';
 import {
   brandFacts,
@@ -65,7 +65,7 @@ export function Carousel({
   onScroll,
 }: {
   children: ReactNode;
-  scrollRef: React.RefObject<HTMLDivElement | null>;
+  scrollRef: React.RefObject<HTMLDivElement>;
   onScroll: () => void;
 }) {
   return (
@@ -105,7 +105,7 @@ export function useCarouselProgress() {
 
 export function arrowClick(
   direction: 'next' | 'prev',
-  trackRef: React.RefObject<HTMLDivElement | null>,
+  trackRef: React.RefObject<HTMLDivElement>,
 ) {
   const track = trackRef.current;
   if (!track) {
